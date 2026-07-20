@@ -1,0 +1,50 @@
+# Hospital Bed Occupancy Detection System Using Python
+beds = {} 
+while True:
+print("\n===== HOSPITAL BED OCCUPANCY DETECTION SYSTEM =====")
+print("1. Allocate Bed") 
+print("2. View Occupied Beds") 
+print("3. Discharge Patient") 
+print("4. View Available Beds") 
+print("5. Exit")
+choice = input("Enter your choice: ")
+if choice == '1':
+bed_no = input("Enter Bed Number: ")
+ifbed_no in beds:
+print("Bed is already occupied!") 
+else:
+name = input("Enter Patient Name: ") 
+age = input("Enter Patient Age: ")
+beds[bed_no] = {
+"Name": name,
+"Age": age
+}
+print("Bed allocated successfully!")
+elif choice == '2':
+iflen(beds) == 0:
+print("No occupied beds.") 
+else:
+print("\nOccupied Beds:")
+for bed, patient in beds.items(): 
+print("Bed No:", bed)
+print("Patient Name:", patient["Name"]) 
+print("Patient Age:", patient["Age"]) 
+print(" ")
+elif choice == '3':
+bed_no = input("Enter Bed Number to Discharge: ")
+ifbed_no in beds:
+del beds[bed_no]
+print("Patient discharged successfully!")
+else:
+print("Bed not found!")
+elif choice == '4': 
+total_beds = 10
+print("\nAvailable Beds:")
+fori in range(1, total_beds + 1): 
+ifstr(i) not in beds:
+print("Bed", i)
+elif choice == '5': 
+print("Thank You!") 
+break
+else:
+print("Invalid Choice!")
